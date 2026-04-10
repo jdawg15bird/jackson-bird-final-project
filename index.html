@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Page title shown in the browser tab -->
+  <title>Jackson Bird | Professional Page</title>
+
+  <!-- Description for the site -->
+  <meta name="description" content="Professional portfolio and resume for Jackson Bird">
+
+  <!-- Bootstrap CSS for a polished professional look -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Overall page background */
+    body {
+      background-color: #f8fafc;
+    }
+
+    /* Large top hero section */
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(37, 99, 235, 0.78)),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: white;
+      padding: 110px 0;
+    }
+
+    /* Reusable section title style */
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Card styling used throughout the page */
+    .custom-card {
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      background-color: white;
+      padding: 24px;
+      height: 100%;
+    }
+
+    /* Resume bullet spacing */
+    .resume-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer styling */
+    footer {
+      background-color: #0f172a;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Jackson Bird</a>
+
+      <!-- Mobile menu button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Main navigation links -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#strengths">Strengths</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+          <li class="nav-item"><a class="nav-link" href="webapp.html">Web App</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <header class="hero">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold">Jackson Bird</h1>
+      <p class="lead col-lg-8 mx-auto">
+        Real estate professional, student, and business-minded creator with experience in property management, client communication, and digital tools.
+      </p>
+      <div class="mt-4">
+        <a href="#resume" class="btn btn-light btn-lg me-2">View Resume</a>
+        <a href="scratch.html" class="btn btn-outline-light btn-lg me-2">Scratch Page</a>
+        <a href="webapp.html" class="btn btn-outline-light btn-lg">Web App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About section -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="section-title">About Me</h2>
+            <p>
+              I am from Provo, Utah, and I am interested in real estate, business, fitness, baseball, and personal growth.
+              I enjoy working with people, building useful skills, and creating opportunities in business and real estate.
+            </p>
+            <p>
+              This website includes a professional page, a from-scratch HTML and CSS page, and an interactive web app.
+            </p>
+          </div>
+
+          <!-- About section image -->
+          <div class="col-lg-6">
+            <img class="img-fluid rounded-4 shadow" src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=1200&q=80" alt="Modern home exterior">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume section in HTML -->
+    <section id="resume" class="py-5 bg-white">
+      <div class="container">
+        <h2 class="section-title text-center mb-4">Resume</h2>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h4>Education</h4>
+              <ul class="resume-list">
+                <li>Current college student</li>
+                <li>High School Diploma</li>
+                <li>Coursework in business, communication, and technology</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h4>Experience</h4>
+              <ul class="resume-list">
+                <li>Property Manager at Passaro Leasing</li>
+                <li>Real Estate Agent at Sky Realty</li>
+                <li>Experience working with clients, listings, and property operations</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h4>Skills</h4>
+              <ul class="resume-list">
+                <li>Real Estate and Property Management</li>
+                <li>SQL and Tableau</li>
+                <li>Excel Solver, Charts, and Pivot Tables</li>
+                <li>HTML, CSS, and Bootstrap</li>
+                <li>Flowchart Diagramming and VBA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths section -->
+    <section id="strengths" class="py-5">
+      <div class="container">
+        <h2 class="section-title text-center mb-4">Strengths</h2>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h5>Communication</h5>
+              <p>I enjoy talking with clients, building trust, and keeping people informed throughout a process.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h5>Business Mindset</h5>
+              <p>I am interested in growth, investing, branding, and practical ways to create value for others.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <h5>Technology</h5>
+              <p>I can use technical and visual tools to organize information, present data, and build cleaner digital experiences.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links to other pages -->
+    <section class="py-5 bg-white">
+      <div class="container text-center">
+        <h2 class="section-title">Project Navigation</h2>
+        <p class="mb-4">Use these links to view the other required parts of the project.</p>
+        <a href="scratch.html" class="btn btn-primary btn-lg me-2">Go to Scratch Page</a>
+        <a href="webapp.html" class="btn btn-dark btn-lg">Go to Web App</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-0">Jackson Bird © 2026</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

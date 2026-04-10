@@ -1,0 +1,275 @@
+/* Overall page styles */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(to bottom, #eef4ff, #dbeafe);
+    line-height: 1.6;
+}
+
+/* Top hero section with background image */
+.hero-section {
+    background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.78)),
+        url("https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=1400&q=80");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding-bottom: 70px;
+}
+
+/* Top navigation bar */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    flex-wrap: wrap;
+}
+
+/* Logo/site name */
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+/* Navigation links */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: 600;
+}
+
+/* Hover effect for navigation links */
+.nav-links a:hover {
+    color: #bfdbfe;
+}
+
+/* Layout for hero text and image */
+.hero-content {
+    width: 84%;
+    margin: 40px auto 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Hero title */
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+/* Hero paragraph */
+.hero-text p {
+    font-size: 1.1rem;
+    max-width: 650px;
+}
+
+/* Hero image styling */
+.hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Main page container */
+.page-container {
+    width: 84%;
+    margin: 40px auto;
+}
+
+/* White content card sections */
+.content-box {
+    background-color: white;
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Section titles */
+.content-box h2 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 2rem;
+    border-bottom: 3px solid #dbeafe;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* 3-column layout */
+.three-box-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Small info boxes */
+.mini-box {
+    background-color: #f8fafc;
+    border-left: 5px solid #2563eb;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Nested list styling */
+.styled-list {
+    padding-left: 24px;
+    font-size: 1.05rem;
+}
+
+/* Main list item spacing */
+.styled-list li {
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+/* Inner bulleted lists */
+.styled-list ul {
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+/* Jump link styling */
+.jump-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Jump link hover */
+.jump-link:hover {
+    text-decoration: underline;
+}
+
+/* Media content panels */
+.media-panel {
+    background-color: #f8fafc;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+/* Responsive YouTube video wrapper */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* Makes the iframe fill the video wrapper */
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 14px;
+}
+
+/* Resume 3-column layout */
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* Resume card styling */
+.resume-card {
+    background-color: #f8fafc;
+    border-top: 5px solid #0ea5e9;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+/* Resume headings */
+.resume-card h3 {
+    margin-top: 0;
+    color: #0f172a;
+}
+
+/* Center text */
+.center-box {
+    text-align: center;
+}
+
+/* Main button style */
+.main-button {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px;
+    transition: 0.25s ease;
+}
+
+/* Button hover */
+.main-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Dark button style */
+.dark-button {
+    background-color: #0f172a;
+}
+
+/* Dark button hover */
+.dark-button:hover {
+    background-color: #1e293b;
+}
+
+/* Footer styling */
+.footer {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 24px;
+    margin-top: 40px;
+}
+
+/* Footer links */
+.footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+/* Footer link hover */
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 900px) {
+    .hero-content,
+    .three-box-layout,
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .nav-bar {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+    }
+
+    .nav-links a {
+        margin: 0 10px;
+    }
+}

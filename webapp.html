@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jackson Bird | Home Affordability App</title>
+  <meta name="description" content="Interactive home affordability calculator">
+
+  <style>
+    /* Overall page background and text */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      color: #0f172a;
+    }
+
+    /* Navigation bar at the top */
+    .topbar {
+      background: #0f172a;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Navigation links */
+    .topbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      margin-right: 16px;
+    }
+
+    /* Main app container */
+    .app-wrap {
+      width: 90%;
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+      padding: 36px;
+    }
+
+    /* Main title */
+    h1 {
+      margin-top: 0;
+      font-size: 2.4rem;
+    }
+
+    /* Smaller subtitle */
+    .subtext {
+      color: #475569;
+      margin-bottom: 28px;
+    }
+
+    /* Layout for inputs */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    /* Labels above inputs */
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    /* Input box styling */
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    /* Makes an element stretch full width in the grid */
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    /* Button style */
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Button hover effect */
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    /* Results box, hidden until button is clicked */
+    .result {
+      margin-top: 28px;
+      background: #f8fafc;
+      border-left: 6px solid #2563eb;
+      padding: 22px;
+      border-radius: 14px;
+      display: none;
+    }
+
+    /* Large result number */
+    .score {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    /* Suggestions list */
+    .tips {
+      margin-top: 14px;
+      padding-left: 20px;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <div class="topbar">
+    <div>
+      <a href="index.html">Main Page</a>
+      <a href="scratch.html">Scratch Page</a>
+    </div>
+    <a href="webapp.html">Web App</a>
+  </div>
+
+  <!-- Main app section -->
+  <div class="app-wrap">
+    <h1>Home Affordability Calculator</h1>
+    <p class="subtext">
+      This app estimates a comfortable home price range based on income, monthly debt, down payment, and interest rate.
+    </p>
+
+    <!-- Input fields -->
+    <div class="grid">
+      <div>
+        <label for="income">Annual Income ($)</label>
+        <input type="number" id="income" placeholder="Example: 65000">
+      </div>
+
+      <div>
+        <label for="debt">Monthly Debt Payments ($)</label>
+        <input type="number" id="debt" placeholder="Example: 450">
+      </div>
+
+      <div>
+        <label for="down">Down Payment ($)</label>
+        <input type="number" id="down" placeholder="Example: 15000">
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="Example: 6.5" step="0.1">
+      </div>
+
+      <div class="full">
+        <button onclick="calculateHome()">Calculate My Range</button>
+      </div>
+    </div>
+
+    <!-- Result section -->
+    <div class="result" id="resultBox">
+      <h2>Your Estimated Range</h2>
+      <div class="score" id="priceRange">$0</div>
+      <p id="monthlyBudget"></p>
+      <ul class="tips" id="tips"></ul>
+    </div>
+  </div>
+
+  <script>
+    /* This function runs when the user clicks the button */
+    function calculateHome() {
+      /* Get values from the page */
+      const income = parseFloat(document.getElementById("income").value) || 0;
+      const debt = parseFloat(document.getElementById("debt").value) || 0;
+      const down = parseFloat(document.getElementById("down").value) || 0;
+      const rate = parseFloat(document.getElementById("rate").value) || 0;
+
+      /* Get places where the result will appear */
+      const resultBox = document.getElementById("resultBox");
+      const priceRange = document.getElementById("priceRange");
+      const monthlyBudget = document.getElementById("monthlyBudget");
+      const tips = document.getElementById("tips");
+
+      /* Basic validation */
+      if (income <= 0 || rate <= 0) {
+        resultBox.style.display = "block";
+        priceRange.textContent = "Please enter valid numbers";
+        monthlyBudget.textContent = "Income and interest rate are required.";
+        tips.innerHTML = "";
+        return;
+      }
+
+      /* Estimate a safe monthly housing budget */
+      const grossMonthly = income / 12;
+      const recommendedHousing = (grossMonthly * 0.28) - debt;
+
+      /* If the budget is too low, show a warning */
+      if (recommendedHousing <= 0) {
+        resultBox.style.display = "block";
+        priceRange.textContent = "Budget too tight right now";
+        monthlyBudget.textContent = "Your current debt level leaves little room for a mortgage payment.";
+        tips.innerHTML = "<li>Try reducing monthly debt</li><li>Increase savings for a larger down payment</li><li>Consider a lower target price</li>";
+        return;
+      }
+
+      /* Mortgage formula assumptions */
+      const monthlyRate = (rate / 100) / 12;
+      const numberOfPayments = 30 * 12;
+
+      /* Calculate an estimated loan amount */
+      const loanAmount = recommendedHousing * ((Math.pow(1 + monthlyRate, numberOfPayments) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)));
+
+      /* Add the down payment to get an estimated home price */
+      const estimatedHomePrice = Math.round(loanAmount + down);
+
+      /* Show result box */
+      resultBox.style.display = "block";
+      priceRange.textContent = "$" + estimatedHomePrice.toLocaleString();
+      monthlyBudget.textContent = "Estimated target monthly housing payment: $" + Math.round(recommendedHousing).toLocaleString();
+
+      /* Build suggestions based on user data */
+      let suggestions = [];
+
+      if (debt > 800) {
+        suggestions.push("Reducing monthly debt could improve your buying range.");
+      } else {
+        suggestions.push("Your current debt level looks manageable for planning purposes.");
+      }
+
+      if (down < 10000) {
+        suggestions.push("A larger down payment could improve affordability and reduce monthly cost.");
+      } else {
+        suggestions.push("Your down payment helps strengthen your estimated buying power.");
+      }
+
+      if (rate >= 7) {
+        suggestions.push("Interest rates are on the higher side, so shopping lenders may help.");
+      } else {
+        suggestions.push("Your rate assumption is fairly reasonable for planning.");
+      }
+
+      suggestions.push("This is only a planning tool and not a lender approval.");
+
+      /* Turn the suggestions into list items */
+      tips.innerHTML = suggestions.map(item => "<li>" + item + "</li>").join("");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jackson Bird | Scratch Page</title>
+    <meta name="description" content="From-scratch HTML page by Jackson Bird">
+
+    <!-- Link to the custom CSS file -->
+    <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+
+    <!-- Hero section -->
+    <div class="hero-section">
+
+        <!-- Navigation bar -->
+        <div class="nav-bar">
+            <a href="index.html" class="logo">Jackson Bird</a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#favorites">Favorites</a>
+                <a href="#media">Media</a>
+                <a href="#resume">Resume</a>
+                <a href="webapp.html">Web App</a>
+            </div>
+        </div>
+
+        <!-- Intro content -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Welcome to My Scratch Page</h1>
+                <p>
+                    This page was built from scratch using HTML and CSS. It shows some of my interests,
+                    includes required media elements, and highlights parts of my experience and skills.
+                </p>
+                <a href="#favorites" class="main-button">See My Favorites</a>
+            </div>
+
+            <!-- Main image -->
+            <div class="hero-image">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/hbx110119wholehome-019-copy-1570559172.jpg" alt="Luxury real estate home">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main page wrapper -->
+    <div class="page-container">
+
+        <!-- About section -->
+        <div id="about" class="content-box">
+            <h2>About Jackson</h2>
+
+            <div class="three-box-layout">
+                <div class="mini-box">
+                    <h3>Home</h3>
+                    <p>Provo, Utah</p>
+                </div>
+
+                <div class="mini-box">
+                    <h3>Interests</h3>
+                    <p>Real estate, baseball, fitness, skiing, and gaming</p>
+                </div>
+
+                <div class="mini-box">
+                    <h3>Focus</h3>
+                    <p>Building a strong future in business and real estate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites section with nested list -->
+        <div id="favorites" class="content-box">
+            <h2>Favorites</h2>
+            <p>This section includes a nested list to demonstrate HTML list structure.</p>
+
+            <!-- Ordered list with unordered list inside -->
+            <ol class="styled-list">
+                <li>
+                    Favorite Restaurants
+                    <ul>
+                        <li>Chipotle</li>
+                        <li>Salt</li>
+                        <li>Raising Cane's</li>
+                        <li>Bajio</li>
+                        <li>Souvlaki</li>
+                    </ul>
+                </li>
+
+                <li>
+                    Favorite Hobbies
+                    <ul>
+                        <li>Skiing</li>
+                        <li>Going to the gym</li>
+                        <li>Fortnite</li>
+                        <li>Baseball</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <!-- On-page anchor link -->
+            <a class="jump-link" href="#media">Jump down to media and Tableau</a>
+        </div>
+
+        <!-- Media section -->
+        <div id="media" class="content-box">
+            <h2>Featured Media</h2>
+
+            <!-- YouTube video -->
+            <div class="media-panel">
+                <h3>Embedded YouTube Video</h3>
+                <div class="video-wrapper">
+                    <iframe
+                        src="https://www.youtube.com/embed/7vPd-NXD44I"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Tableau graph -->
+            <div class="media-panel">
+                <h3>Interactive Tableau Graph</h3>
+
+                <div class="tableauPlaceholder" id="tableauViz" style="position: relative; width: 100%;">
+                    <noscript>
+                        <a href="https://public.tableau.com/views/Baseball_8/PlayerBattingComparison">
+                            <img
+                                alt="Baseball Tableau Visualization"
+                                src="https://public.tableau.com/static/images/Ba/Baseball_8/PlayerBattingComparison/1.png"
+                                style="border: none; width: 100%;">
+                        </a>
+                    </noscript>
+
+                    <object class="tableauViz" style="display:none;">
+                        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                        <param name="embed_code_version" value="3" />
+                        <param name="site_root" value="" />
+                        <param name="name" value="Baseball_8/PlayerBattingComparison" />
+                        <param name="tabs" value="yes" />
+                        <param name="toolbar" value="yes" />
+                        <param name="static_image" value="https://public.tableau.com/static/images/Ba/Baseball_8/PlayerBattingComparison/1.png" />
+                        <param name="animate_transition" value="yes" />
+                        <param name="display_static_image" value="yes" />
+                        <param name="display_spinner" value="yes" />
+                        <param name="display_overlay" value="yes" />
+                        <param name="display_count" value="yes" />
+                    </object>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume section -->
+        <div id="resume" class="content-box">
+            <h2>Resume</h2>
+
+            <div class="resume-grid">
+                <div class="resume-card">
+                    <h3>Education</h3>
+                    <ul>
+                        <li>High School Diploma</li>
+                        <li>Current college coursework in business and technology</li>
+                    </ul>
+                </div>
+
+                <div class="resume-card">
+                    <h3>Experience</h3>
+                    <ul>
+                        <li>Property Manager at Passaro Leasing</li>
+                        <li>Real Estate Agent at Sky Realty</li>
+                    </ul>
+                </div>
+
+                <div class="resume-card">
+                    <h3>Skills</h3>
+                    <ul>
+                        <li>Real Estate</li>
+                        <li>Property Management</li>
+                        <li>SQL</li>
+                        <li>Tableau</li>
+                        <li>Excel Solver, Charts, and Pivot Tables</li>
+                        <li>HTML, CSS, and Bootstrap</li>
+                        <li>Flowchart Diagramming</li>
+                        <li>VBA Programming</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation section -->
+        <div class="content-box center-box">
+            <h2>Navigation</h2>
+            <p>Use these links to move through the project.</p>
+            <a href="#top" class="main-button dark-button">Back to Top</a>
+            <a href="index.html" class="main-button">Professional Page</a>
+            <a href="webapp.html" class="main-button dark-button">Open Web App</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Jackson Bird © 2026 | <a href="index.html">Back to Main Site</a></p>
+    </div>
+
+    <!-- Tableau script -->
+    <script type="text/javascript">
+        var divElement = document.getElementById("tableauViz");
+        var vizElement = divElement.getElementsByTagName("object")[0];
+        vizElement.style.width = "100%";
+        vizElement.style.height = "750px";
+
+        var scriptElement = document.createElement("script");
+        scriptElement.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+        divElement.appendChild(scriptElement);
+    </script>
+
+</body>
+</html>
